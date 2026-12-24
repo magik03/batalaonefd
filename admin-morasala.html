@@ -92,7 +92,7 @@ const firebaseConfig = {
     projectId: "batalaonefd", storageBucket: "batalaonefd.firebasestorage.app",
     messagingSenderId: "346007854663", appId: "1:346007854663:web:2d508e74c073061ee31b62"
 };
-const SITE_URL = "https://inscriptic.onefd.edu.dz/status";
+const SITE_URL = "https://inscriptic.onefd.edu.dz/login";
 
 const app = initializeApp(firebaseConfig); const db = getFirestore(app);
 let master = [];
@@ -199,11 +199,12 @@ function renderTable(list) {
     }).join('');
 }
 
-// ينسخ اسم المستخدم ويفتح موقع الديوان
+// يفتح صفحة الدخول ويمرر البيانات إلى الإضافة
 window.openSite = (id) => {
     const item = master.find(m => m.id === id);
-    navigator.clipboard?.writeText(item?.username || '').catch(() => {});
-    window.open(SITE_URL, '_blank', 'noopener');
+    const data = encodeURIComponent(JSON.stringify({ u: item?.username || '', p: item?.password || '' }));
+    const w = window.open(SITE_URL, 'onefd:' + data);
+    if (w) w.opener = null;
 };
 
 window.copyText = async (icon, id, field) => {
