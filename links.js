@@ -1,6 +1,6 @@
 window.PLATFORMS = [
   {
-    "url": "form-morasala.html",
+    "url": "onefd.html",
     "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNAUyxIcXbp_YvkBbIwde2mFtUWXhmmGcUmg&s",
     "name": "تسجيلات مراسلة",
     "badge": "ONEFD"
