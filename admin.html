@@ -98,7 +98,16 @@ const fail = () => $("msg").textContent = "لم تنجح العملية. تحق�
 $("login").onsubmit = e => {
   e.preventDefault();
   signInWithEmailAndPassword(auth, $("email").value, $("pass").value)
-    .catch(() => $("msg").textContent = "البريد أو كلمة السر غير صحيحة");
+    .catch(err => {
+      const why = {
+        "auth/invalid-credential": "البريد أو كلمة السر غير صحيحة، أو الحساب غير موجود في Users",
+        "auth/operation-not-allowed": "فعّل Email/Password في Authentication",
+        "auth/configuration-not-found": "افتح Authentication واضغط Get started",
+        "auth/network-request-failed": "مشكلة في الاتصال بالإنترنت",
+        "auth/too-many-requests": "محاولات كثيرة، انتظر قليلاً"
+      };
+      $("msg").textContent = (why[err.code] || "تعذر الدخول") + " (" + err.code + ")";
+    });
 };
 $("out").onclick = () => signOut(auth);
 onAuthStateChanged(auth, user => {
