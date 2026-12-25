@@ -54,6 +54,11 @@ button.alt{background:var(--bg);color:var(--ink)}
     <p><button id="seed" hidden>استيراد المنصات الأربع الحالية</button> <button id="out" class="alt">خروج</button></p>
   </section>
 </main>
+<p id="state" style="text-align:center;font-weight:700">⏳ جاري تحميل الصفحة... إذا بقيت هذه الرسالة فالكود لم يشتغل: افتح الصفحة في Chrome مع الإنترنت</p>
+<script>
+window.addEventListener("error",function(e){document.getElementById("state").textContent="خطأ: "+(e.message||"تعذر تحميل ملف")},true);
+document.addEventListener("submit",function(e){e.preventDefault()});
+</script>
 <script type="module">
 // ضع هنا بيانات مشروعك من Firebase: Project settings > Your apps > Web
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -92,11 +97,13 @@ function icon(p){
 }
 import {getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {collection, doc, addDoc, updateDoc, deleteDoc, query, orderBy, onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const auth = getAuth(fb), col = collection(db,"platforms"), $ = id => document.getElementById(id);
+document.getElementById("state").textContent = "✅ الصفحة جاهزة";
+const auth = getAuth(app), col = collection(db,"platforms"), $ = id => document.getElementById(id);
 let editing = null, stop = null, count = 0;
 const fail = () => $("msg").textContent = "لم تنجح العملية. تحقق من صلاحيات الأدمن والاتصال.";
 $("login").onsubmit = e => {
   e.preventDefault();
+  $("msg").textContent = "جاري الدخول...";
   signInWithEmailAndPassword(auth, $("email").value, $("pass").value)
     .catch(err => {
       const why = {
