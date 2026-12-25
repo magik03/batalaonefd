@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DZDS — إنشاء حساب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');
+
+:root{
+  --dz-forest:#0B3D2E;
+  --dz-forest-light:#146356;
+  --dz-forest-pale:#E7EFEA;
+  --dz-red:#C1272D;
+  --dz-cream:#F6F3EC;
+  --dz-sand:#EBE4D3;
+  --dz-ink:#1C2321;
+  --dz-ink-soft:#5B655F;
+  --dz-gold:#B98A3D;
+  --dz-line:#D9D2BF;
+  --radius:14px;
+  --shadow:0 10px 30px -14px rgba(11,61,46,.28);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--dz-cream);
+  color:var(--dz-ink);
+  font-family:'IBM Plex Sans Arabic',sans-serif;
+  direction:rtl;
+  text-align:right;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{
+  font-family:'Cairo',sans-serif;
+  font-weight:800;
+  color:var(--dz-forest);
+  margin:0;
+}
+
+/* focus visibility */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid var(--dz-gold);
+  outline-offset:2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+
+/* ============ Zellige-inspired divider ============ */
+.zellige-divider{
+  height:14px;
+  width:100%;
+  background-image:
+    linear-gradient(135deg, var(--dz-forest) 25%, transparent 25%),
+    linear-gradient(225deg, var(--dz-forest) 25%, transparent 25%),
+    linear-gradient(45deg, var(--dz-forest) 25%, transparent 25%),
+    linear-gradient(315deg, var(--dz-forest) 25%, var(--dz-gold) 25%);
+  background-position: 9px 0, 9px 0, 0 0, 0 0;
+  background-size: 18px 18px;
+  background-repeat: repeat-x;
+  opacity:.85;
+}
+
+/* ============ Top bar ============ */
+.dz-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px clamp(20px,5vw,64px);
+  background:var(--dz-forest);
+}
+.dz-wordmark{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#fff;
+}
+.dz-wordmark .mark{
+  font-family:'Cairo',sans-serif;
+  font-weight:900;
+  font-size:22px;
+  letter-spacing:.5px;
+  background:#fff;
+  color:var(--dz-forest);
+  border-radius:8px;
+  padding:6px 10px;
+}
+.dz-wordmark .tagline{
+  font-size:13px;
+  color:var(--dz-forest-pale);
+  opacity:.85;
+}
+.dz-topbar nav a{
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  opacity:.9;
+  margin-inline-start:22px;
+}
+.dz-topbar nav a:hover{opacity:1;text-decoration:underline}
+
+/* ============ Layout shells ============ */
+.page-shell{
+  max-width:1080px;
+  margin:0 auto;
+  padding:clamp(28px,5vw,56px) clamp(18px,5vw,32px) 80px;
+}
+
+/* ============ Seal (signature element) ============ */
+.seal{
+  --size:132px;
+  width:var(--size);
+  height:var(--size);
+  flex:none;
+  position:relative;
+  display:grid;
+  place-items:center;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.seal:hover{transform:rotate(8deg)}
+.seal svg{width:100%;height:100%;display:block}
+
+/* ============ Hero ============ */
+.hero{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  padding:36px 0 28px;
+  border-bottom:1px solid var(--dz-line);
+  margin-bottom:36px;
+  flex-wrap:wrap;
+}
+.hero-copy h1{font-size:clamp(26px,4vw,36px);line-height:1.25}
+.hero-copy p{color:var(--dz-ink-soft);margin-top:10px;font-size:15.5px;max-width:52ch}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--dz-red);
+  background:#fff;
+  border:1px solid #f0d3d4;
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dz-red)}
+
+/* ============ Card / form ============ */
+.card{
+  background:#fff;
+  border:1px solid var(--dz-line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:clamp(20px,4vw,36px);
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px 20px;
+}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:13.5px;font-weight:600;color:var(--dz-forest)}
+.field .hint{font-size:12px;color:var(--dz-ink-soft)}
+.field input{
+  border:1.5px solid var(--dz-line);
+  background:var(--dz-cream);
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:15px;
+  font-family:inherit;
+  color:var(--dz-ink);
+  transition:border-color .15s, background .15s;
+}
+.field input:focus{border-color:var(--dz-forest-light);background:#fff}
+.field input[readonly]{
+  background:var(--dz-sand);
+  color:var(--dz-forest);
+  font-weight:600;
+  letter-spacing:.3px;
+  font-family:'IBM Plex Sans Arabic',monospace;
+}
+.field input.invalid{border-color:var(--dz-red)}
+.error-text{font-size:12px;color:var(--dz-red);min-height:14px}
+
+.auto-note{
+  grid-column:1/-1;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:var(--dz-forest-pale);
+  border:1px dashed var(--dz-forest-light);
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:13px;
+  color:var(--dz-forest-light);
+}
+
+.btn{
+  appearance:none;
+  border:none;
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  font-weight:700;
+  font-size:15.5px;
+  border-radius:10px;
+  padding:13px 22px;
+  transition:transform .12s, box-shadow .12s, background .12s;
+}
+.btn-primary{
+  background:var(--dz-forest);
+  color:#fff;
+  box-shadow:0 8px 20px -8px rgba(11,61,46,.6);
+}
+.btn-primary:hover{background:var(--dz-forest-light);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.6;cursor:progress;transform:none}
+.btn-ghost{
+  background:transparent;
+  color:var(--dz-forest);
+  border:1.5px solid var(--dz-forest);
+}
+.btn-ghost:hover{background:var(--dz-forest-pale)}
+.btn-danger{
+  background:#fff;
+  color:var(--dz-red);
+  border:1.5px solid var(--dz-red);
+  font-size:13px;
+  padding:8px 14px;
+  border-radius:8px;
+}
+.btn-danger:hover{background:#fdeceb}
+
+.form-actions{
+  grid-column:1/-1;
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:8px;
+}
+
+@media (max-width:680px){
+  .form-grid{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:flex-start}
+}
+
+/* ============ Success panel ============ */
+.success-panel{
+  display:none;
+  background:var(--dz-forest);
+  color:#fff;
+  border-radius:var(--radius);
+  padding:28px clamp(20px,4vw,34px);
+  margin-top:22px;
+}
+.success-panel.show{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.success-panel h3{color:#fff;font-size:19px;margin-bottom:4px}
+.success-panel p{color:var(--dz-forest-pale);font-size:14px;margin:0 0 16px}
+.cred-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:10px;
+  padding:12px 16px;
+  margin-bottom:10px;
+  font-family:'IBM Plex Sans Arabic',monospace;
+}
+.cred-row .k{font-size:12.5px;color:var(--dz-forest-pale)}
+.cred-row .v{font-size:16px;font-weight:700;letter-spacing:.4px}
+
+/* ============ Admin ============ */
+.admin-toolbar{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.search-box{
+  flex:1;
+  min-width:220px;
+  position:relative;
+}
+.search-box input{
+  width:100%;
+  border:1.5px solid var(--dz-line);
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:14.5px;
+  font-family:inherit;
+  background:#fff;
+}
+.stat-pill{
+  background:var(--dz-forest-pale);
+  color:var(--dz-forest);
+  font-weight:700;
+  font-size:13px;
+  padding:9px 16px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.table-wrap{
+  background:#fff;
+  border:1px solid var(--dz-line);
+  border-radius:var(--radius);
+  overflow:auto;
+  box-shadow:var(--shadow);
+}
+table{width:100%;border-collapse:collapse;min-width:820px}
+thead th{
+  text-align:right;
+  font-family:'Cairo',sans-serif;
+  font-size:12.5px;
+  color:var(--dz-forest-pale);
+  background:var(--dz-forest);
+  padding:14px 16px;
+  position:sticky;top:0;
+}
+tbody td{
+  padding:13px 16px;
+  font-size:13.5px;
+  border-bottom:1px solid var(--dz-line);
+  color:var(--dz-ink);
+  white-space:nowrap;
+}
+tbody tr:hover{background:var(--dz-cream)}
+.mono{font-family:'IBM Plex Sans Arabic',monospace;font-size:13px;color:var(--dz-forest)}
+.empty-state{
+  text-align:center;
+  padding:60px 20px;
+  color:var(--dz-ink-soft);
+}
+.empty-state .seal{margin:0 auto 16px;opacity:.55}
+
+.gate{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+.gate-card{
+  width:100%;
+  max-width:380px;
+  background:#fff;
+  border:1px solid var(--dz-line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:32px 28px;
+  text-align:center;
+}
+.gate-card .seal{margin:0 auto 14px}
+.gate-card h2{font-size:20px;margin-bottom:6px}
+.gate-card p{color:var(--dz-ink-soft);font-size:13.5px;margin:0 0 20px}
+.gate-card input{
+  width:100%;
+  border:1.5px solid var(--dz-line);
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:15px;
+  font-family:inherit;
+  margin-bottom:12px;
+  text-align:center;
+}
+.gate-error{color:var(--dz-red);font-size:12.5px;min-height:16px;margin-bottom:6px}
+
+.footer-note{
+  text-align:center;
+  color:var(--dz-ink-soft);
+  font-size:12.5px;
+  margin-top:40px;
+}
+
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:var(--dz-ink);
+  color:#fff;
+  padding:12px 22px;
+  border-radius:10px;
+  font-size:13.5px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s, transform .25s;
+  z-index:50;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+</style>
+</head>
+<body>
+
+<header class="dz-topbar">
+  <div class="dz-wordmark">
+    <span class="mark">DZDS</span>
+    <span class="tagline">منصة التسجيل الرقمية</span>
+  </div>
+  <nav>
+    <a href="admin.html">لوحة الإدارة ↗</a>
+  </nav>
+</header>
+<div class="zellige-divider"></div>
+
+<main class="page-shell">
+  <section class="hero">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#0B3D2E" stroke-width="2"/>
+        <circle cx="60" cy="60" r="47" fill="none" stroke="#B98A3D" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <circle cx="60" cy="60" r="38" fill="#0B3D2E"/>
+        <text x="60" y="56" text-anchor="middle" fill="#fff" font-family="Cairo, sans-serif" font-weight="900" font-size="16">DZDS</text>
+        <text x="60" y="72" text-anchor="middle" fill="#B98A3D" font-family="Cairo, sans-serif" font-weight="700" font-size="9">مسجّل رسميًا</text>
+        <path d="M60 4 L64 14 L60 11 L56 14 Z" fill="#C1272D"/>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">استمارة التسجيل</span>
+      <h1>أنشئ حسابك على DZDS</h1>
+      <p>عبّئ معلوماتك بالأسفل، وسيتم توليد اسم المستخدم وكلمة المرور تلقائيًا وحفظ بياناتك مباشرة على قاعدة بيانات المنصة.</p>
+    </div>
+  </section>
+
+  <form class="card" id="regForm" novalidate>
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="firstName">الاسم (بالفرنسية) <span class="hint">إجباري</span></label>
+        <input type="text" id="firstName" required placeholder="Ex : Amine" dir="ltr" style="text-align:left" autocomplete="given-name">
+        <div class="error-text" data-error-for="firstName"></div>
+      </div>
+
+      <div class="field">
+        <label for="lastName">اللقب (بالفرنسية) <span class="hint">إجباري</span></label>
+        <input type="text" id="lastName" required placeholder="Ex : Belhadj" dir="ltr" style="text-align:left" autocomplete="family-name">
+        <div class="error-text" data-error-for="lastName"></div>
+      </div>
+
+      <div class="field">
+        <label for="phone">رقم الهاتف</label>
+        <input type="tel" id="phone" required placeholder="مثال: 0551234567" inputmode="numeric">
+        <div class="error-text" data-error-for="phone"></div>
+      </div>
+
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" required placeholder="example@mail.com">
+        <div class="error-text" data-error-for="email"></div>
+      </div>
+
+      <div class="field">
+        <label for="username">اسم المستخدم <span class="hint">(مقترَح تلقائيًا، قابل للتعديل)</span></label>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="username" dir="ltr" style="text-align:left;flex:1" placeholder="يُقترح تلقائيًا">
+          <button type="button" class="btn btn-ghost" style="padding:0 14px" id="resetUsernameBtn" title="إعادة التوليد التلقائي">↻</button>
+        </div>
+        <div class="error-text" data-error-for="username"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">كلمة المرور <span class="hint">(مقترَحة تلقائيًا، قابلة للتعديل)</span></label>
+        <div style="display:flex;gap:8px">
+          <input type="text" id="password" dir="ltr" style="text-align:left;flex:1" placeholder="تُقترح تلقائيًا">
+          <button type="button" class="btn btn-ghost" style="padding:0 14px" id="resetPasswordBtn" title="إعادة التوليد التلقائي">↻</button>
+        </div>
+        <div class="error-text" data-error-for="password"></div>
+      </div>
+
+      <div class="auto-note">
+        ⓘ الاقتراح الافتراضي: اسم المستخدم = الاسم + نقطة + آخر 4 أرقام من الهاتف، وكلمة المرور = أول حرف من الاسم (كبير) + أول حرف من اللقب (صغير) + رقم الهاتف كاملًا. يمكنك تعديل أي منهما يدويًا، أو الضغط على ↻ للعودة إلى التوليد التلقائي.
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submitBtn">إرسال الاستمارة</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="success-panel" id="successPanel">
+    <h3>تم التسجيل بنجاح ✓</h3>
+    <p>احتفظ بمعلومات الدخول التالية في مكان آمن:</p>
+    <div class="cred-row"><span class="k">اسم المستخدم</span><span class="v" id="outUsername"></span></div>
+    <div class="cred-row"><span class="k">كلمة المرور</span><span class="v" id="outPassword"></span></div>
+    <button class="btn btn-ghost" style="background:#fff;margin-top:6px" id="newFormBtn">تعبئة استمارة جديدة</button>
+  </div>
+
+  <p class="footer-note">DZDS — جميع البيانات المُدخلة تُحفظ في قاعدة بيانات المنصة وتُراجع عبر لوحة الإدارة.</p>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script>
+// ==============================================================
+// إعدادات فَايَربيز — DZDS
+// ==============================================================
+// عوّض القيم بالأسفل بالإعدادات الخاصة بمشروعك في Firebase:
+// Firebase Console → Project Settings → General → Your apps → Web app → SDK setup and configuration
+//
+// هذا الملف مشترك بين صفحة الاستمارة (index.html) ولوحة الإدارة (admin.html)
+// ==============================================================
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCUk9xGmpzOUTYJHVpVfccuAS74-U_xkF4",
+  authDomain: "dzds-c1e7f.firebaseapp.com",
+  projectId: "dzds-c1e7f",
+  storageBucket: "dzds-c1e7f.firebasestorage.app",
+  messagingSenderId: "726251950353",
+  appId: "1:726251950353:web:3c5545ef2b73e1e0d8fcb0"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// اسم المجموعة (Collection) في Firestore التي تُخزَّن فيها التسجيلات
+const COLLECTION_NAME = "dzds_submissions";
+
+</script>
+
+<script>
+const $ = (sel) => document.querySelector(sel);
+const firstName = $('#firstName');
+const lastName  = $('#lastName');
+const phone     = $('#phone');
+const email     = $('#email');
+const username  = $('#username');
+const password  = $('#password');
+const form      = $('#regForm');
+const submitBtn = $('#submitBtn');
+const toast     = $('#toast');
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 3200);
+}
+
+function onlyDigits(str){ return (str || '').replace(/\D/g,''); }
+
+// ---- منع الحروف العربية (وأي حرف غير فرنسي/لاتيني) أثناء الكتابة مباشرة ----
+// أي حرف لا يطابق هذا النطاق (لاتيني + مسافة + شرطة + فاصلة عليا) يُحذف فور كتابته
+const FRENCH_ALLOWED_CHARS = /[^A-Za-zÀ-ÖØ-öø-ÿ' -]/g;
+function blockNonFrench(e){
+  const input = e.target;
+  const start = input.selectionStart;
+  const before = input.value;
+  const after = before.replace(FRENCH_ALLOWED_CHARS, '');
+  if(after !== before){
+    const removedBeforeCursor = before.slice(0, start).length - before.slice(0, start).replace(FRENCH_ALLOWED_CHARS,'').length;
+    input.value = after;
+    const newPos = Math.max(0, start - removedBeforeCursor);
+    input.setSelectionRange(newPos, newPos);
+  }
+}
+firstName.addEventListener('input', blockNonFrench);
+lastName.addEventListener('input', blockNonFrench);
+// يمنع اختيار لوحة مفاتيح عربية من نظام التشغيل حتى قبل التحقق
+firstName.setAttribute('lang','fr');
+lastName.setAttribute('lang','fr');
+
+function setError(field, msg){
+  const el = document.querySelector(`[data-error-for="${field}"]`);
+  const input = document.getElementById(field);
+  if(el) el.textContent = msg || '';
+  if(input) input.classList.toggle('invalid', !!msg);
+}
+
+const frenchNameRe = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]*$/;
+
+// ---- توليد اسم المستخدم وكلمة المرور تلقائيًا، مع السماح بالتعديل اليدوي ----
+let usernameTouched = false;
+let passwordTouched = false;
+username.addEventListener('input', () => { usernameTouched = true; });
+password.addEventListener('input', () => { passwordTouched = true; });
+
+function updateCredentials(){
+  const fn = firstName.value.trim();
+  const ln = lastName.value.trim();
+  const digits = onlyDigits(phone.value);
+  if(fn && ln && digits.length >= 4){
+    const last4 = digits.slice(-4);
+    // اسم المستخدم = الاسم + "." + آخر 4 أرقام من الهاتف
+    if(!usernameTouched) username.value = fn + '.' + last4;
+    // كلمة المرور = أول حرف من الاسم (كبير) + أول حرف من اللقب (صغير) + رقم الهاتف كاملًا
+    if(!passwordTouched) password.value = fn.charAt(0).toUpperCase() + ln.charAt(0).toLowerCase() + digits;
+  } else {
+    if(!usernameTouched) username.value = '';
+    if(!passwordTouched) password.value = '';
+  }
+}
+firstName.addEventListener('input', updateCredentials);
+lastName.addEventListener('input', updateCredentials);
+phone.addEventListener('input', updateCredentials);
+
+function resetCredentialField(field){
+  if(field === 'username'){ usernameTouched = false; }
+  if(field === 'password'){ passwordTouched = false; }
+  updateCredentials();
+}
+
+function validate(){
+  let ok = true;
+  setError('firstName',''); setError('lastName',''); setError('phone',''); setError('email','');
+
+  const fn = firstName.value.trim();
+  const ln = lastName.value.trim();
+
+  if(!fn){
+    setError('firstName','الاسم مطلوب'); ok = false;
+  } else if(!frenchNameRe.test(fn)){
+    setError('firstName','يجب إدخال الاسم بحروف فرنسية (لاتينية) فقط'); ok = false;
+  }
+
+  if(!ln){
+    setError('lastName','اللقب مطلوب'); ok = false;
+  } else if(!frenchNameRe.test(ln)){
+    setError('lastName','يجب إدخال اللقب بحروف فرنسية (لاتينية) فقط'); ok = false;
+  }
+
+  const digits = onlyDigits(phone.value);
+  if(digits.length < 9){ setError('phone','رقم هاتف غير صالح'); ok = false; }
+
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailRe.test(email.value.trim())){ setError('email','بريد إلكتروني غير صالح'); ok = false; }
+
+  if(!username.value.trim()){ setError('username','اسم المستخدم مطلوب'); ok = false; }
+  if(!password.value.trim() || password.value.trim().length < 4){ setError('password','كلمة المرور مطلوبة (4 أحرف على الأقل)'); ok = false; }
+
+  return ok;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  updateCredentials();
+  if(!validate()) return;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'جارٍ الإرسال...';
+
+  const digits = onlyDigits(phone.value);
+  const data = {
+    firstName: firstName.value.trim(),
+    lastName: lastName.value.trim(),
+    phone: digits,
+    email: email.value.trim(),
+    username: username.value,
+    password: password.value,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try{
+    await db.collection(COLLECTION_NAME).add(data);
+    $('#outUsername').textContent = data.username;
+    $('#outPassword').textContent = data.password;
+    $('#successPanel').classList.add('show');
+    form.reset();
+    usernameTouched = false;
+    passwordTouched = false;
+    username.value = '';
+    password.value = '';
+    form.scrollIntoView({behavior:'smooth'});
+  } catch(err){
+    console.error(err);
+    showToast('تعذّر الإرسال — تأكد من إعداد Firebase في firebase-config.js');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'إرسال الاستمارة';
+  }
+});
+
+$('#resetUsernameBtn').addEventListener('click', () => resetCredentialField('username'));
+$('#resetPasswordBtn').addEventListener('click', () => resetCredentialField('password'));
+
+$('#newFormBtn').addEventListener('click', () => {
+  $('#successPanel').classList.remove('show');
+  form.scrollIntoView({behavior:'smooth'});
+  firstName.focus();
+});
+</script>
+</body>
+</html>

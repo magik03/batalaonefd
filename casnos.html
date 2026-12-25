@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استمارة التسجيل لاستخراج شهادة عدم  انتساب كاسنوس</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background-color: #f9f9f9; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .form-container { background-color: #ffffff; width: 100%; max-width: 450px; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .lang-toggle { display: flex; justify-content: center; margin-bottom: 30px; }
+        .lang-toggle button { padding: 10px 20px; border: none; cursor: pointer; font-size: 14px; font-weight: bold; }
+        .lang-toggle .btn-ar { background-color: #3b4252; color: white; border-radius: 0 4px 4px 0; }
+        .lang-toggle .btn-fr { background-color: #e5e9f0; color: #4c566a; border-radius: 4px 0 0 4px; }
+        .form-group { margin-bottom: 15px; }
+        input[type="text"], input[type="tel"], input[type="email"], select { width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; box-sizing: border-box; outline: none; transition: border-color 0.2s; }
+        input:focus, select:focus { border-color: #4f46e5; }
+        .fr-placeholder { text-align: right; direction: ltr; }
+        .gender-group { display: flex; align-items: center; justify-content: center; margin: 20px 0; gap: 15px; font-size: 16px; }
+        .gender-group input[type="radio"] { accent-color: #fbbf24; width: 18px; height: 18px; margin-left: 5px; }
+        .submit-btn { width: 100%; padding: 15px; background-color: #2563eb; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .submit-btn:hover { background-color: #1d4ed8; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        
+        <form id="registrationForm">
+            
+            <div class="form-group">
+                <input type="text" id="nin" inputmode="numeric" placeholder="NIN (رقم التعريف الوطني) *">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="nom_fr" class="fr-placeholder" placeholder="* Nom">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="prenom_fr" class="fr-placeholder" placeholder="* Prénom">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="date_naissance" inputmode="numeric" placeholder="تاريخ الميلاد (يوم/شهر/سنة) *" dir="ltr" style="text-align: right;">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="num_certificat" inputmode="numeric" placeholder="رقم شهادة الميلاد *" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 5)">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="wilaya_naissance" placeholder="ولاية الميلاد *">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="commune_naissance" placeholder="بلدية الميلاد *">
+            </div>
+
+            <div class="gender-group">
+                <label>الجنس :</label>
+                <input type="radio" id="male" name="gender" value="ذكر" checked>
+                <label for="male">ذكر</label>
+                <input type="radio" id="female" name="gender" value="أنثى">
+                <label for="female">أنثى</label>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="prenom_pere_fr" class="fr-placeholder" placeholder="* Prénom du père">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="nom_mere_fr" class="fr-placeholder" placeholder="* Nom de la mère">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="prenom_mere_fr" class="fr-placeholder" placeholder="* Prénom de la mère">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="nom_ar" placeholder="الاسم *" oninput="this.value = this.value.replace(/[^\u0600-\u06FF\s]/g, '')">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="prenom_ar" placeholder="اللقب *" oninput="this.value = this.value.replace(/[^\u0600-\u06FF\s]/g, '')">
+            </div>
+
+            <div class="form-group">
+                <input type="tel" id="telephone" inputmode="numeric" placeholder="رقم الهاتف *" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="wilaya_residence" placeholder="ولاية الإقامة *">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="commune_residence" placeholder="بلدية الإقامة *">
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" placeholder="عنوان البريد الإلكتروني *">
+            </div>
+
+            <button type="button" class="submit-btn" onclick="downloadFormData()">إرسال وحفظ البيانات</button>
+
+        </form>
+    </div>
+
+    <script>
+        // استخراج رقم الشهادة من NIN تلقائياً
+        document.getElementById('nin').addEventListener('input', function (e) {
+            let nin = this.value.replace(/[^0-9]/g, '').slice(0, 18);
+            this.value = nin;
+
+            if (nin.length === 18) {
+                let certNumber = nin.slice(0, -4).slice(-5);
+                let certInput = document.getElementById('num_certificat');
+                certInput.value = certNumber;
+                certInput.style.backgroundColor = "#e0f2fe";
+                setTimeout(() => { certInput.style.backgroundColor = "#fff"; }, 1000);
+            }
+        });
+
+        // تنسيق التاريخ
+        document.getElementById('date_naissance').addEventListener('input', function (e) {
+            if (e.inputType === 'deleteContentBackward') return;
+            let value = e.target.value.replace(/\D/g, '').substring(0, 8);
+            let formattedDate = value;
+            if (value.length > 2) formattedDate = value.substring(0, 2) + '/' + value.substring(2);
+            if (value.length > 4) formattedDate = formattedDate.substring(0, 5) + '/' + value.substring(4, 8);
+            if (e.target.value !== formattedDate) e.target.value = formattedDate;
+        });
+
+        function downloadFormData() {
+            // سحب البيانات من جميع الحقول
+            const data = {
+                nin: document.getElementById('nin').value,
+                nom_fr: document.getElementById('nom_fr').value,
+                prenom_fr: document.getElementById('prenom_fr').value,
+                date_naissance: document.getElementById('date_naissance').value,
+                num_certificat: document.getElementById('num_certificat').value,
+                wilaya_naissance: document.getElementById('wilaya_naissance').value, 
+                commune_naissance: document.getElementById('commune_naissance').value, 
+                gender: document.querySelector('input[name="gender"]:checked').value,
+                prenom_pere_fr: document.getElementById('prenom_pere_fr').value,
+                nom_mere_fr: document.getElementById('nom_mere_fr').value,
+                prenom_mere_fr: document.getElementById('prenom_mere_fr').value,
+                nom_ar: document.getElementById('nom_ar').value,
+                prenom_ar: document.getElementById('prenom_ar').value,
+                telephone: document.getElementById('telephone').value,
+                wilaya_residence: document.getElementById('wilaya_residence').value, 
+                commune_residence: document.getElementById('commune_residence').value, 
+                email: document.getElementById('email').value,
+            };
+
+            // شروط التحقق
+            if (data.nin.length !== 18) return alert("خطأ: رقم NIN يجب أن يتكون من 18 رقماً.");
+            if (data.date_naissance.length !== 10) return alert("خطأ: يرجى إكمال تاريخ الميلاد.");
+            if (data.num_certificat.length !== 5) return alert("خطأ: رقم شهادة الميلاد يجب أن يتكون من 5 أرقام.");
+            if (data.telephone.length !== 10) return alert("خطأ: رقم الهاتف غير مكتمل.");
+
+            // بناء النص وترتيبه
+            let fileContent = `رقم التعريف الوطني (NIN): ${data.nin}\nاللقب بالفرنسية (Nom): ${data.nom_fr}\nالاسم بالفرنسية (Prénom): ${data.prenom_fr}\nتاريخ الميلاد: ${data.date_naissance}\nرقم شهادة الميلاد: ${data.num_certificat}\nولاية الميلاد: ${data.wilaya_naissance}\nبلدية الميلاد: ${data.commune_naissance}\nالجنس: ${data.gender}\nاسم الأب بالفرنسية: ${data.prenom_pere_fr}\nلقب الأم بالفرنسية: ${data.nom_mere_fr}\nاسم الأم بالفرنسية: ${data.prenom_mere_fr}\nالاسم بالعربية: ${data.nom_ar}\nاللقب بالعربية: ${data.prenom_ar}\nرقم الهاتف: ${data.telephone}\nولاية الإقامة: ${data.wilaya_residence}\nبلدية الإقامة: ${data.commune_residence}\nالبريد الإلكتروني: ${data.email}\n`;
+
+            // ----- التعديل الجديد هنا: تحديد اسم الملف بناءً على الاسم واللقب -----
+            let fullName = (data.nom_ar.trim() + " " + data.prenom_ar.trim()).trim();
+            // إذا كان الاسم واللقب مكتوبين سيسمي الملف بهما، وإلا سيسميه الاسم الافتراضي
+            let finalFileName = (fullName !== "") ? `${fullName}.txt` : 'بيانات_التسجيل.txt';
+            // ---------------------------------------------------------------------
+
+            // تحميل الملف
+            const blob = new Blob(['\uFEFF' + fileContent], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a'); 
+            a.href = URL.createObjectURL(blob); 
+            a.download = finalFileName; // استخدام الاسم الجديد هنا
+            document.body.appendChild(a); 
+            a.click(); 
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
